@@ -978,3 +978,22 @@ body { min-width: 320px; }
 .fitbot-showcase-bottom span{color:#e6b4c0;font-size:10px;letter-spacing:.16em}
 @media(max-width:850px){.fitbot-layout{grid-template-columns:1fr;gap:30px}.fitbot-showcase{min-height:320px}.fitbot-copy{grid-row:1}.fitbot-showcase{grid-row:2}.fitbot-emblem{width:155px;height:155px;transform:scale(.77)}}
 @media(max-width:500px){.fitbot-benefits{grid-template-columns:1fr}.fitbot-showcase{padding:20px;min-height:290px}.fitbot-showcase-top{font-size:9px}.fitbot-price{gap:8px}}
+
+/* BOBONICS AI AGENTS HOMEPAGE */
+.agent-home-section{background:radial-gradient(circle at 50% 18%,rgba(38,133,255,.13),transparent 55%),linear-gradient(180deg,rgba(5,12,33,.7),rgba(4,9,23,.9));border-top:1px solid rgba(70,163,255,.13);border-bottom:1px solid rgba(70,163,255,.13)}
+.agent-home-section .center .lead{margin-left:auto;margin-right:auto}
+.agent-home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.agent-home-card{padding:27px;border-radius:23px;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;min-height:540px}
+.agent-home-label{color:#7ceaff;font-size:11px;font-weight:900;letter-spacing:.14em}
+.agent-home-art{height:245px;width:100%;position:relative;display:grid;place-items:center;margin:17px 0 19px;overflow:hidden;border-radius:17px;background:radial-gradient(ellipse at 50% 50%,rgba(40,147,255,.24),transparent 62%),linear-gradient(135deg,#071a3d,#050d20);border:1px solid rgba(80,185,255,.18)}
+.agent-home-art:before{content:'';position:absolute;border:1px solid rgba(87,212,255,.35);width:205px;height:205px;border-radius:50%;box-shadow:0 0 0 24px rgba(48,156,255,.05),0 0 45px rgba(29,130,255,.22)}
+.agent-home-ai{font-weight:1000;font-size:90px;letter-spacing:-.1em;color:#e6faff;text-shadow:0 0 25px #008cff;z-index:1}
+.ah-float{position:absolute;z-index:2;font-style:normal;font-size:10px;font-weight:900;letter-spacing:.07em;padding:9px 10px;color:#e0f9ff;background:rgba(11,43,91,.95);border:1px solid rgba(90,215,255,.46);border-radius:10px;box-shadow:0 0 20px rgba(41,158,255,.15)}
+.ah-float.top{top:19px;right:13px}.ah-float.bottom{bottom:22px;left:15px}
+.business-art:before{width:240px;height:190px;border-radius:18px;border-style:dashed}
+.mini-business-flow{display:flex;align-items:center;gap:12px;z-index:1}.mini-business-flow b{padding:13px 16px;font-size:12px;letter-spacing:.03em;border:1px solid rgba(107,218,255,.5);border-radius:10px;color:#e8faff;background:#0a2c63;box-shadow:0 0 21px rgba(32,158,255,.18)}.mini-business-flow span{color:#7bedff;font-size:25px}
+.mini-business-chart{position:absolute;bottom:12px;left:21px;display:flex;align-items:end;gap:6px;height:49px}.mini-business-chart i{display:block;width:14px;height:28px;background:linear-gradient(#82efff,#167cff);border-radius:3px}.mini-business-chart i:nth-child(2){height:20px}.mini-business-chart i:nth-child(3){height:38px}.mini-business-chart i:nth-child(4){height:31px}.mini-business-chart i:nth-child(5){height:48px}
+.agent-home-card h3{font-size:25px;letter-spacing:-.02em;margin-bottom:10px}.agent-home-card p{font-size:14px;color:#afc4e1;line-height:1.65;margin-bottom:22px}.agent-home-card .btn{margin-top:auto}
+.agent-home-note{font-size:11px;color:#97adca;margin:23px 0 0;text-align:center}
+@media(max-width:750px){.agent-home-grid{grid-template-columns:1fr}.agent-home-card{min-height:unset}.agent-home-art{height:220px}}
+@media(max-width:440px){.mini-business-flow{gap:6px}.mini-business-flow b{padding:11px 7px;font-size:10px}.agent-home-card{padding:19px}.ah-float{font-size:8px}}
