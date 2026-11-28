@@ -948,3 +948,33 @@ body { min-width: 320px; }
 .store-home-art>strong em{font-style:normal;color:#76edff}
 @media(max-width:800px){.store-home-feature{grid-template-columns:1fr;padding:27px}.store-home-art{max-width:320px;min-height:310px}}
 @media(max-width:500px){.store-home-feature{padding:21px}.store-home-art>strong{font-size:45px}}
+
+/* BOBONICS APPS — FITBOT AI FITNESS */
+.fitbot-feature{background:radial-gradient(circle at 10% 48%,rgba(235,35,59,.14),transparent 40%),linear-gradient(180deg,rgba(8,11,27,.75),rgba(3,7,20,.86));border-top:1px solid rgba(245,78,106,.14);border-bottom:1px solid rgba(245,78,106,.12)}
+.fitbot-layout{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:48px;align-items:center}
+.fitbot-tag{display:inline-flex;padding:7px 12px;border:1px solid rgba(255,93,117,.32);border-radius:99px;background:rgba(245,51,80,.08);color:#ffb5c2;font-size:10px;letter-spacing:.14em;font-weight:850;margin-bottom:23px}
+.fitbot-copy .lead{max-width:650px}
+.fitbot-benefits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:25px 0}
+.fitbot-benefits span{border:1px solid rgba(255,106,128,.17);background:rgba(239,57,80,.045);border-radius:12px;padding:12px;color:#f5e5eb;font-size:13px;font-weight:650}
+.fitbot-benefits span::before{content:'✓';color:#ff7086;font-weight:900;margin-right:8px}
+.fitbot-price{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin:20px 0 23px}
+.fitbot-price strong{font-size:32px;letter-spacing:-.04em;color:#fff}
+.fitbot-price strong small{font-size:14px;font-weight:600;color:#e4b9c0}
+.fitbot-price>span{max-width:245px;color:#bbaab3;font-size:12px;line-height:1.5}
+.fitbot-fineprint{font-size:11px;color:#b7abb3;margin:19px 0 0;max-width:610px}
+.fitbot-showcase{min-height:455px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;border-radius:26px;padding:25px;background:radial-gradient(circle at 50% 45%,rgba(255,61,89,.22),transparent 45%),linear-gradient(145deg,#180b13,#050916 70%);border-color:rgba(255,104,125,.23)}
+.fitbot-showcase:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,transparent 30%,rgba(255,255,255,.025) 48%,transparent 55%)}
+.fitbot-showcase-top{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:10px;letter-spacing:.08em;font-weight:800;color:#f2c0cb;position:relative;z-index:1}
+.fitbot-indicator{width:8px;height:8px;border-radius:50%;background:#ff4c69;box-shadow:0 0 17px #ff4c69}
+.fitbot-preview-label{margin-left:auto;color:#ffd1dc;border:1px solid rgba(255,103,133,.3);padding:5px 8px;border-radius:10px;font-size:9px}
+.fitbot-emblem{position:relative;z-index:1;align-self:center;display:grid;place-items:center;width:200px;height:200px;filter:drop-shadow(0 0 30px rgba(245,48,79,.22))}
+.fitbot-face{position:relative;width:170px;height:155px;border-radius:46px 46px 58px 58px;background:linear-gradient(148deg,#4c5262 0%,#111a2b 21%,#020712 52%,#283248 95%);border:2px solid rgba(191,209,225,.35);box-shadow:inset 7px 8px 17px rgba(255,255,255,.09),inset -9px -12px 23px rgba(0,0,0,.85),0 0 0 11px rgba(72,81,101,.11)}
+.fitbot-face:before,.fitbot-face:after{content:'';position:absolute;width:36px;height:49px;top:55px;border:2px solid rgba(145,165,186,.24);background:#090f1c}
+.fitbot-face:before{left:-22px;border-radius:15px 0 0 15px}
+.fitbot-face:after{right:-22px;border-radius:0 15px 15px 0}
+.fitbot-visor{position:absolute;top:55px;left:17px;right:17px;height:24px;border-radius:15px;background:linear-gradient(180deg,#ff9a9c 0%,#ff213e 38%,#b30021 100%);box-shadow:0 0 16px rgba(255,47,72,.95),0 0 42px rgba(251,37,74,.5),inset 0 0 7px #fff}
+.fitbot-showcase-bottom{position:relative;z-index:1;display:grid;gap:7px}
+.fitbot-showcase-bottom strong{font-size:19px;letter-spacing:.02em}
+.fitbot-showcase-bottom span{color:#e6b4c0;font-size:10px;letter-spacing:.16em}
+@media(max-width:850px){.fitbot-layout{grid-template-columns:1fr;gap:30px}.fitbot-showcase{min-height:320px}.fitbot-copy{grid-row:1}.fitbot-showcase{grid-row:2}.fitbot-emblem{width:155px;height:155px;transform:scale(.77)}}
+@media(max-width:500px){.fitbot-benefits{grid-template-columns:1fr}.fitbot-showcase{padding:20px;min-height:290px}.fitbot-showcase-top{font-size:9px}.fitbot-price{gap:8px}}
