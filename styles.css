@@ -911,3 +911,30 @@ body { min-width: 320px; }
   .field.full { grid-column:auto; }
   .footer-legal { justify-content:center; }
 }
+
+
+/* BOBONICS APPS — HERBOT AI FITNESS */
+.herbot-feature{background:radial-gradient(circle at 85% 45%,rgba(235,52,145,.13),transparent 38%),linear-gradient(180deg,rgba(8,13,32,.4),rgba(9,10,26,.7));border-top:1px solid rgba(234,86,165,.11);border-bottom:1px solid rgba(234,86,165,.13)}
+.herbot-layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:48px;align-items:center}
+.herbot-tag{display:inline-flex;padding:7px 12px;border:1px solid rgba(255,119,191,.32);border-radius:99px;background:rgba(234,62,152,.09);color:#ffc2e4;font-size:10px;letter-spacing:.14em;font-weight:850;margin-bottom:23px}
+.herbot-copy .lead{max-width:650px}
+.herbot-benefits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:25px 0}
+.herbot-benefits span{border:1px solid rgba(254,130,201,.18);background:rgba(255,113,188,.05);border-radius:12px;padding:12px;color:#f7e5f0;font-size:13px;font-weight:650}
+.herbot-benefits span::before{content:'✓';color:#ff75bd;font-weight:900;margin-right:8px}
+.herbot-price{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin:20px 0 23px}
+.herbot-price strong{font-size:32px;letter-spacing:-.04em;color:#fff}
+.herbot-price strong small{font-size:14px;font-weight:600;color:#e9bfd7}
+.herbot-price>span{max-width:245px;color:#b5a4bc;font-size:12px;line-height:1.5}
+.herbot-fineprint{font-size:11px;color:#b7a4b7;margin:19px 0 0;max-width:610px}
+.herbot-showcase{min-height:455px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;border-radius:26px;padding:25px;background:radial-gradient(circle at 50% 45%,rgba(255,105,181,.26),transparent 46%),linear-gradient(145deg,#140b1e,#060915 68%);border-color:rgba(255,126,196,.23)}
+.herbot-showcase:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,transparent 30%,rgba(255,255,255,.035) 48%,transparent 55%)}
+.herbot-showcase-top{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:10px;letter-spacing:.08em;font-weight:800;color:#f4c9e4;position:relative;z-index:1}
+.herbot-indicator{width:8px;height:8px;border-radius:50%;background:#ff75bd;box-shadow:0 0 17px #ff75bd}
+.herbot-preview-label{margin-left:auto;color:#ffd0e7;border:1px solid rgba(255,115,185,.3);padding:5px 8px;border-radius:10px;font-size:9px}
+.herbot-emblem{align-self:center;font-size:clamp(120px,17vw,210px);line-height:1;font-weight:950;letter-spacing:-.11em;color:#fdf5fc;text-shadow:0 0 35px rgba(255,75,170,.5),0 0 85px rgba(243,48,152,.35);position:relative;z-index:1}
+.herbot-emblem span{font-size:.45em;color:#fa72b9;vertical-align:top;position:relative;top:.08em;left:.05em}
+.herbot-showcase-bottom{position:relative;z-index:1;display:grid;gap:7px}
+.herbot-showcase-bottom strong{font-size:19px;letter-spacing:.02em}
+.herbot-showcase-bottom span{color:#e9b9d7;font-size:10px;letter-spacing:.16em}
+@media(max-width:850px){.herbot-layout{grid-template-columns:1fr;gap:30px}.herbot-showcase{min-height:320px}.herbot-emblem{font-size:155px}}
+@media(max-width:500px){.herbot-benefits{grid-template-columns:1fr}.herbot-showcase{padding:20px;min-height:290px}.herbot-showcase-top{font-size:9px}.herbot-emblem{font-size:130px}.herbot-price{gap:8px}}
