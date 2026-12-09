@@ -1,0 +1,24 @@
+.inquiry-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,5vw,72px);align-items:start}
+.inquiry-form{padding:clamp(14px,3vw,30px);margin:0;border:1px solid var(--edge,#25436a);border-radius:14px;background:var(--panel,#08112a);min-width:0}
+.inquiry-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.inquiry-wide{grid-column:1/-1}
+.inquiry-form label{display:block;font-weight:750;margin-bottom:6px}
+.inquiry-form label span,.inquiry-note{color:var(--muted,#a8b6cf);font-size:.9rem}
+.inquiry-form input:not([type=hidden]),.inquiry-form textarea{display:block;width:100%;min-height:46px;padding:9px 12px;border:1px solid #456695;border-radius:8px;background:#061124;color:var(--ink,#f6fbff);font:inherit}
+.inquiry-form textarea{min-height:122px;resize:vertical}
+.inquiry-form :is(input,textarea,button):focus-visible{outline:3px solid #fce18c;outline-offset:3px}
+.inquiry-submit{min-height:48px;padding:10px 18px;border:0;border-radius:9px;background:linear-gradient(115deg,#65e7ff,#66b7ff);color:#020512;font:inherit;font-weight:850;cursor:pointer}
+.inquiry-submit:hover{background:#a1e5ff}
+.inquiry-submit:disabled{opacity:.72;cursor:wait}
+.inquiry-trap{position:absolute;overflow:hidden;clip-path:inset(50%);height:1px;width:1px;white-space:nowrap}
+.cf-turnstile{min-height:120px;margin:0 0 12px}
+.inquiry-result:not(:empty){margin:14px 0 0;padding:10px 12px;border-left:3px solid #65e7ff;background:#112c42;color:#f6fbff;outline-offset:3px}
+.inquiry-result[data-state=error]{border-left-color:#f9ad99;background:#36202c}
+.inquiry-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.inquiry-text-link{display:inline-flex;align-items:center;min-height:44px;font-weight:750;text-underline-offset:4px}
+.inquiry-contacts{margin:0 0 16px;padding:0;list-style:none}
+.inquiry-contacts li{margin:0 0 16px}
+.inquiry-contacts strong,.inquiry-contacts a{display:block}
+#request-a-quote{scroll-margin-top:16px}
+@media(max-width:780px){.inquiry-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:540px){.inquiry-fields{grid-template-columns:minmax(0,1fr)}}
