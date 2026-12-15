@@ -30,6 +30,9 @@
 <style>
 .fitness-premium{--fitness:#ff4362;--fitness-rgb:255,67,98;background:radial-gradient(ellipse at 75% 50%,rgba(var(--fitness-rgb),.13),transparent 55%),#07090f}.fitness-premium.herbot-feature{--fitness:#ff58b0;--fitness-rgb:255,88,176}.fitness-premium .fitness-name{font-size:clamp(42px,6vw,88px);line-height:.95;letter-spacing:-.06em;margin:0 0 16px;color:#f8f9fc}.fitness-name span{color:var(--fitness);text-shadow:0 0 30px rgba(var(--fitness-rgb),.26)}.fitness-slogan{font-size:clamp(20px,2.5vw,35px);font-weight:850;letter-spacing:-.025em;margin:0 0 18px;color:white}.fitness-premium .fitness-cta{background:var(--fitness);color:#09090d;border:1px solid var(--fitness);box-shadow:0 0 26px rgba(var(--fitness-rgb),.25);font-weight:900}.fitness-premium .fitness-cta:hover{filter:brightness(1.15)}.fitness-premium .fitness-art{min-height:0;padding:0;display:block;isolation:isolate;position:relative;border:1px solid rgba(var(--fitness-rgb),.45);background:radial-gradient(ellipse at 50% 40%,rgba(var(--fitness-rgb),.22),transparent 70%),#090a10;box-shadow:0 22px 80px rgba(0,0,0,.4)}.fitness-art-top{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;align-items:center;gap:9px;padding:15px;background:linear-gradient(#07090e,transparent);font-size:10px;font-weight:800;letter-spacing:.12em;color:#fff}.fitness-art-top>span:last-child{margin-left:auto;font-size:9px;color:var(--fitness)}.fitness-portrait{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center}.fitness-console{position:relative;z-index:2;padding:20px;background:linear-gradient(145deg,#151821,#090a10);border-top:1px solid rgba(var(--fitness-rgb),.4)}.fitness-console-title{font-size:12px;font-weight:900;letter-spacing:.1em;color:#fff;display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}.fitness-console-title small{color:var(--fitness);font-size:9px}.fitness-console-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}.fitness-console-grid span{border:1px solid rgba(var(--fitness-rgb),.24);border-radius:8px;padding:10px 6px;background:#080a10;color:#eee;font-size:clamp(8px,1vw,11px);font-weight:700}.fitness-console-grid b{display:block;color:var(--fitness);font-size:23px;letter-spacing:-.04em}.fitness-console-foot{font-size:12px;color:#d5d7e0}.fitness-premium.fitbot-feature .fitbot-copy{grid-column:2;grid-row:1}.fitness-premium.fitbot-feature .fitness-art{grid-column:1;grid-row:1}@media(max-width:850px){.fitness-premium.fitbot-feature .fitbot-copy,.fitness-premium.fitbot-feature .fitness-art{grid-column:auto;grid-row:auto}.fitness-premium .fitness-art{max-width:650px;width:100%;margin:auto}}@media(max-width:500px){.fitness-console{padding:12px}.fitness-art-top{padding:10px}.fitness-premium .button-row .btn{width:100%}}
 </style>
+<style id="app-experience-nav-fit">
+@media(max-width:1180px){.nav-wrap .nav-links{display:none;position:absolute;left:20px;right:20px;top:64px;padding:15px;border-radius:16px;border:1px solid var(--line-strong);background:rgba(4,10,28,.98);box-shadow:var(--shadow);flex-direction:column;align-items:stretch;max-height:calc(100dvh - 80px);overflow:auto}.nav-wrap .nav-links.open{display:flex}.nav-wrap .nav-links a:nth-child(2),.nav-wrap .nav-links a:nth-child(3){display:block}.nav-wrap .nav-links .btn{width:100%}.nav-wrap .menu-toggle{display:block}}
+</style>
 </head>
 <body>
   <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
@@ -53,6 +56,7 @@
             <a href="/agents.html">AI Agents</a>
             <a href="/just-a-friend.html">Just a Friend</a>
             <a href="#services">What We Build</a>
+            <a href="/app-development.html">App Development</a>
             <a href="#herbot">HERBOT</a>
             <a href="#fitbot">FITBOT</a>
             <a href="/store.html">Digital Store</a>
@@ -397,6 +401,17 @@
               <ul><li>Web Design</li><li>Lead Capture</li><li>Customer Journeys</li><li>Forms</li></ul>
               <a class="btn btn-ghost" href="/starter-website.html" style="position: relative; z-index: 1; margin-top: 18px; max-width: 100%; text-align: center;">View the $99 Starter Website</a>
             </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-tight agent-home-section" id="app-development" aria-labelledby="app-experience-title">
+        <div class="container">
+          <div class="glass" style="padding:clamp(24px,5vw,56px);border:1px solid #25588a;background:radial-gradient(ellipse at 88% 10%,rgba(26,127,253,.22),transparent 59%),#081121;">
+            <div class="eyebrow">BOBONICS / APP DESIGN STUDIO</div>
+            <h2 id="app-experience-title">YOUR IDEA. YOUR APP.<br><span class="gradient-text">YOUR EMPIRE.</span></h2>
+            <p class="lead">Pick your industry, shape your features and see your idea take form in a live phone concept. No code, account or payment required to request a quote.</p>
+            <div class="button-row"><a class="btn btn-primary" href="/app-development.html">DESIGN YOUR DREAM APP <span aria-hidden="true">→</span></a></div>
           </div>
         </div>
       </section>
