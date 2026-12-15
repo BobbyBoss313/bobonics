@@ -1,50 +1,145 @@
 (() => {
 'use strict';
 const $=id=>document.getElementById(id), rows=[
-['trades','Contractors & skilled trades','#6fc7ff','Estimates, job photos and crew schedules',['Estimates and invoices','Job tracking','Photo uploads']],
-['wellness','Fitness & wellness','#e388f7','Workout plans, coaching and member check-ins',['Scheduling','Memberships','Notifications']],
-['ai','AI-powered applications','#94a7ff','Support assistants, knowledge tools and internal workflows',['AI assistants','Customer portals','Reports and analytics']],
-['retail','Restaurants & retail','#ffac78','Menus, ordering and customer experiences',['Online ordering','Payment processing','Notifications']],
-['real-estate','Real estate','#73e4cf','Property showcases, inquiries and viewings',['Scheduling','Photo uploads','Customer management']],
-['services','Service businesses','#ffcf79','Bookings, client records and reminders',['Customer management','Scheduling','Notifications']],
-['education','Education & training','#a3a8ff','Lesson access and learner progress',['Memberships','Reports and analytics','Customer portals']],
-['memberships','Memberships & subscriptions','#ff8bb8','Member onboarding, billing and gated content',['Memberships','Payment processing','Customer portals']],
-['management','Business management','#80d9ff','Team dashboards and operational reporting',['Employee management','Job tracking','Reports and analytics']],
-['startups','Entrepreneurs & startups','#93e694','Pilot products, waitlists and user workflows',['Customer management','Notifications','Reports and analytics']],
-['custom','Custom application ideas','#d4a3ff','A starting point for an idea that doesn’t fit a label',['Customer portals','Reports and analytics','Custom features']]];
-const alias={contractor:'trades',contractors:'trades',fitness:'wellness',restaurants:'retail','skilled-trades':'trades'};
+ [
+  "trades",
+  "Contractors & Construction",
+  "#ffc36e",
+  "Estimates, job photos and crew schedules",
+  [
+   "Estimates and invoices",
+   "Job tracking",
+   "Photo uploads"
+  ]
+ ],
+ [
+  "wellness",
+  "Fitness & Wellness",
+  "#f184d4",
+  "Workout plans, coaching and member check-ins",
+  [
+   "Scheduling",
+   "Memberships",
+   "Notifications"
+  ]
+ ],
+ [
+  "ai",
+  "AI Applications",
+  "#bd9dff",
+  "Support assistants, knowledge tools and internal workflows",
+  [
+   "AI assistants",
+   "Customer portals",
+   "Reports and analytics"
+  ]
+ ],
+ [
+  "retail",
+  "Restaurants & Food Delivery",
+  "#ffad78",
+  "Digital menus, online ordering and delivery updates",
+  [
+   "Online ordering",
+   "Payment processing",
+   "Notifications"
+  ]
+ ],
+ [
+  "real-estate",
+  "Real Estate",
+  "#a9dfae",
+  "Property showcases, inquiries and viewings",
+  [
+   "Scheduling",
+   "Photo uploads",
+   "Customer management"
+  ]
+ ],
+ [
+  "services",
+  "Service & Booking Apps",
+  "#73e4d0",
+  "Bookings, client records and reminders",
+  [
+   "Customer management",
+   "Scheduling",
+   "Notifications"
+  ]
+ ],
+ [
+  "ecommerce",
+  "Retail & E-commerce",
+  "#d0f485",
+  "Product catalogs, carts and order tracking",
+  [
+   "Product catalogs",
+   "Online ordering",
+   "Payment processing"
+  ]
+ ],
+ [
+  "education",
+  "Education & Training",
+  "#ffd470",
+  "Lesson access and learner progress",
+  [
+   "Memberships",
+   "Reports and analytics",
+   "Customer portals"
+  ]
+ ],
+ [
+  "memberships",
+  "Memberships & Subscriptions",
+  "#ff8bb8",
+  "Member onboarding, billing and gated content",
+  [
+   "Memberships",
+   "Payment processing",
+   "Customer portals"
+  ]
+ ],
+ [
+  "management",
+  "Business Management",
+  "#80d9ff",
+  "Team dashboards, task tracking and reporting",
+  [
+   "Employee management",
+   "Job tracking",
+   "Reports and analytics"
+  ]
+ ],
+ [
+  "startups",
+  "Entrepreneurs & Startups",
+  "#ffa797",
+  "Pilot products, waitlists and user workflows",
+  [
+   "Customer management",
+   "Notifications",
+   "Reports and analytics"
+  ]
+ ],
+ [
+  "custom",
+  "Custom App Development",
+  "#e1a4ff",
+  "A starting point for an idea that does not fit a category",
+  [
+   "Customer portals",
+   "Reports and analytics",
+   "Custom features"
+  ]
+ ]
+];
+const alias={contractor:'trades',contractors:'trades',fitness:'wellness',restaurants:'retail','food-delivery':'retail','e-commerce':'ecommerce','skilled-trades':'trades'};
 const all=[...new Set(rows.flatMap(r=>r[4]))];
 const query=new URLSearchParams(location.search);
 const key=v=>rows.find(r=>r[0]===(Object.hasOwn(alias,v)?alias[v]:v));
 let step=0,row=key(query.get('industry'))||rows[0],selected=new Set(),active='',logoURL='',captchaId=null,pending=false,done=false;
 const text=(tag,s,cls)=>{const e=document.createElement(tag);e.textContent=s;if(cls)e.className=cls;return e;};
-const layouts={
- trades:['WORK ORDERS','Kitchen remodel · In progress','Fence estimate · Awaiting approval'],
- wellness:['WEEKLY ACTIVITY','Workout plan · Week 3','Check-in · Friday'],
- ai:['ASSISTANT','How can I help your team?','Summarize today’s requests'],
- retail:['TODAY’S MENU','Garden bowl · Add +','House special · Add +'],
- 'real-estate':['PROPERTY LISTINGS','Oak Street · Open house','Commerce Way · View photos'],
- services:['BOOKING CALENDAR','09:00 · Site visit','11:30 · Customer follow-up'],
- education:['COURSE LIBRARY','01 · Getting started','02 · Practice exercise'],
- memberships:['MEMBER OPTIONS','Starter · Explore','Plus · Compare benefits'],
- management:['TEAM OVERVIEW','Open jobs · 12','Staff assignments · Review'],
- startups:['PRODUCT ROADMAP','Pilot · Collect feedback','Next release · Review'],
- custom:['YOUR CONCEPT','Your first workflow','Your next feature']};
-function mock(r){
- const spec=layouts[r[0]],v=text('div','','mini layout-'+r[0]);v.style.setProperty('--a',r[2]);v.append(text('strong',r[1]),text('small',spec[0]+' / CONCEPT'));
- if(r[0]==='wellness'||r[0]==='management'){
-  const chart=text('div','','chart');[43,61,49,72,62,95,78].forEach((h,i)=>{const bar=document.createElement('i');bar.style.height=(h-(r[1].length+i)%13)+'%';chart.append(bar);});v.append(chart);
- }else if(r[0]==='services'){
-  const slots=text('div','','mock-slots');['M','T','W','T','F'].forEach((d,i)=>slots.append(text('span',d,i===2?'chosen':'')));v.append(slots);
- }else if(r[0]==='education'||r[0]==='startups'){
-  const track=text('div','','mock-track');track.append(text('i',''));v.append(track);
- }else if(r[0]==='real-estate'){
-  const facade=text('div','','mock-facade');facade.append(text('i',''),text('i',''),text('i',''));v.append(facade);
- }else if(r[0]==='trades'||r[0]==='custom'){
-  const tags=text('div','','mock-tags');(r[0]==='trades'?['ACTIVE','UP NEXT']:['PLAN','DESIGN']).forEach(d=>tags.append(text('span',d)));v.append(tags);
- }
- spec.slice(1).forEach(t=>v.append(text('span',t,'mock-row')));return v;
-}
 function finishControls(){ $('next').hidden=step===5||done;$('back').hidden=step===0||done;}
 function render(){
  const name=$('app-name').value.trim()||'Your App';const body=$('preview-body');const color=$('accent').value;const phone=$('preview-phone');phone.className='phone '+$('style').value;phone.style.setProperty('--accent',color);body.replaceChildren();
@@ -58,10 +153,18 @@ function choose(r){row=r;$('industry').value=r[0];$('custom-wrap').hidden=r[0]!=
 function display(message,state){const s=$('status');s.textContent=message;s.dataset.state=state;if(state!=='working')s.focus();}
 function go(n,focus=true){step=n;document.querySelectorAll('.step').forEach(e=>e.hidden=Number(e.dataset.step)!==step);$('progress').value=n+1;$('current-step').textContent='Step '+(n+1)+' of 6';finishControls();if(n===5){$('summary').textContent=[$('app-name').value.trim()||'Your App',row[1],selected.size?[...selected].join(', '):'Feature guidance requested',$('timeline').value,$('budget').value].join(' · ');mount();}if(focus)document.querySelector('.step:not([hidden]) h3').focus();}
 function mount(){if(captchaId!==null||!window.turnstile)return;try{captchaId=window.turnstile.render('#verification',{sitekey:'0x4AAAAAAGm7WM47PyXBlUU5',action:'bobonics_inquiry',theme:'dark',size:'compact'});}catch(_){}}
-for(const r of rows){
- $('industry').append(new Option(r[1],r[0]));const c=text('article','','card');c.style.setProperty('--a',r[2]);c.append(mock(r),text('h3',r[1]),text('p',r[3]));const a=text('a','Open this concept ↗','btn secondary');a.href='#studio';a.setAttribute('aria-label','Open '+r[1]+' concept');a.onclick=()=>{choose(r);go(0,false);$('studio').querySelector('h2').setAttribute('tabindex','-1');$('studio').querySelector('h2').focus({preventScroll:true});};c.append(a);$('cards').append(c);
+for (const r of rows) $('industry').append(new Option(r[1], r[0]));
+for (const a of document.querySelectorAll('[data-industry]')) {
+ a.addEventListener('click', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.button !== 0) return;
+  const concept=key(a.dataset.industry); if (!concept) return;
+  e.preventDefault(); choose(concept); go(0,false);
+  const url=new URL(location.href); url.searchParams.set('industry',concept[0]); url.hash='studio';
+  if(location.protocol!=='file:') history.replaceState(history.state,'',url);
+  const heading=$('studio').querySelector('h2'); heading.setAttribute('tabindex','-1');
+  heading.focus({preventScroll:true}); heading.scrollIntoView({block:'start'});
+ });
 }
-document.querySelectorAll('[data-hero]').forEach(e=>e.append(mock(key(e.dataset.hero))));
 for(const f of all){const l=document.createElement('label');const ch=document.createElement('input');ch.type='checkbox';ch.value=f;ch.onchange=()=>{if(ch.checked){selected.add(f);active=f;}else selected.delete(f);render();};l.append(ch,document.createTextNode(f));$('features').append(l);}
 $('industry').onchange=()=>choose(key($('industry').value));
 for(const id of ['custom','app-name','accent','style','custom-feature'])$(id).addEventListener('input',render);
